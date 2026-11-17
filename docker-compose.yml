@@ -1,9 +1,6 @@
 services:
   twenty:
-    image: 
-twentycrm/twenty
-:
-v2
+    image: twentycrm/twenty:v2
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
