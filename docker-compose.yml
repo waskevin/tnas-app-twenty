@@ -2,5 +2,28 @@ services:
   twenty:
     image: twentycrm/twenty:v2
     restart: unless-stopped
+    ports:
+      - "3000:3000"
     environment:
       TZ: Asia/Shanghai
+      NODE_PORT: 3000
+      PG_DATABASE_URL: postgres://postgres:change-me@db:5432/default
+      SERVER_URL: http://localhost:3000
+      REDIS_URL: redis://redis:6379
+      STORAGE_TYPE: local
+      ENCRYPTION_KEY: change-me-before-deployment
+      FALLBACK_ENCRYPTION_KEY: change-me-before-deployment
+      APP_SECRET: change-me-before-deployment
+    depends_on:
+      - db
+      - redis
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: default
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped

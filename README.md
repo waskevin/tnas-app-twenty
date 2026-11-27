@@ -22,10 +22,15 @@ Twenty 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name twenty --restart unless-stopped -e TZ=Asia/Shanghai twentycrm/twenty:v2
+docker run -d --name twenty --restart unless-stopped -p 3000:3000 \
+  -e NODE_PORT=3000 -e PG_DATABASE_URL=postgres://postgres:change-me@db:5432/default \
+  -e SERVER_URL=http://localhost:3000 -e REDIS_URL=redis://redis:6379 \
+  -e STORAGE_TYPE=local -e ENCRYPTION_KEY=change-me-before-deployment \
+  -e FALLBACK_ENCRYPTION_KEY=change-me-before-deployment \
+  -e APP_SECRET=change-me-before-deployment twentycrm/twenty:v2
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+本项目按官方 Compose 结构包含 Twenty、PostgreSQL 和 Redis；首次启动会执行数据库迁移，完成后通过 3000 端口提供 Web UI。仓库不包含密码、令牌或私钥，示例中的密钥必须在部署时替换。
 
 ## 配置与数据
 
