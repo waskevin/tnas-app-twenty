@@ -22,10 +22,12 @@ Twenty 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name twenty --restart unless-stopped -e TZ=Asia/Shanghai twentycrm/twenty:v2
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+The compose file follows the [official Twenty Docker Compose deployment](https://github.com/twentyhq/twenty/blob/main/packages/twenty-docker/docker-compose.yml): host port 10120 maps to port 3000, PostgreSQL and Redis use health checks, and database, Redis, and server-local storage use persistent named volumes. Set the encryption and database variables before production use.
+
+本项目按官方 Compose 结构包含 Twenty、PostgreSQL 和 Redis；首次启动会执行数据库迁移，完成后通过 3000 端口提供 Web UI。仓库不包含密码、令牌或私钥，示例中的密钥必须在部署时替换。
 
 ## 配置与数据
 
@@ -52,4 +54,3 @@ docker run -d --name twenty --restart unless-stopped -e TZ=Asia/Shanghai twentyc
 - README.md：项目说明与双架构部署说明。
 - pp-metadata.json：镜像、版本和架构元数据。
 - docker-compose.yml：基础容器启动示例。
-
