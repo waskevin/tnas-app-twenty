@@ -8,6 +8,5 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "Twenty is a self-hosted CRM web application backed by PostgreSQL and Redis with persistent server-local storage.",
-  "submission_status": "submitted_pending_review"
+  "description": "Twenty is a self-hosted CRM web application backed by PostgreSQL and Redis with persistent server-local storage."
 }
